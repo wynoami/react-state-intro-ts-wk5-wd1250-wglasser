@@ -1,13 +1,19 @@
-import SchoolCatalog from "./SchoolCatalog";
 import Header from "./Header";
-import ClassSchedule from "./ClassSchedule";
+import ToyCatalog from "./ToyCatalog";
+import SleighManifest from "./SleighManifest";
+import SleighProvider from "./SleighProvider";
+import HolidayEffects from "./HolidayEffects";
+
 
 export default function App() {
   return (
     <div>
+    <SleighProvider>
+      <HolidayEffects />
       <Header />
-      <SchoolCatalog />
-      <ClassSchedule />
+      <ToyCatalog />
+      <SleighManifest />
+    </SleighProvider>
     </div>
   );
 }

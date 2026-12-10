@@ -1,17 +1,19 @@
 /*
- * GLOBAL STYLES
+ * GLOBAL STYLES — Santa's Workshop theme
+ * Same layout and class names as the starter (so it still matches the demo),
+ * with a candy-cane red / pine green / snow-white palette.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap");
 
 :root {
-  
-	--atlas-beige: #fefae8;
-	--atlas-navy: #00003c;
-	--atlas-teal: #1ed2af;
-	--atlas-tan: #e5e0cf;
-	--atlas-white: #fff;
-	--atlas-gray: gray;
+  --candy-red: #b3122e;
+  --pine-green: #1f6f43;
+  --snow-white: #fffaf2;
+  --frost: #eef5f1;
+  --gold: #f4c542;
+  --cocoa: #3b2416;
+  --disabled-gray: #9a9a9a;
 
   font-family: "Poppins", sans-serif;
 }
@@ -19,40 +21,59 @@
 #root {
   margin: 0 auto;
   padding: 0 2rem;
+  max-width: 1100px;
   text-align: center;
   font-family: "Poppins", sans-serif;
-  color: #00003c;
+  color: var(--cocoa);
 }
 
 body {
-  background: #fefae8;
   margin: 0;
   margin-bottom: 100px;
+  /* soft snowy background with a few "snowflake" dots */
+  background:
+    radial-gradient(circle at 10% 20%, #fff 2px, transparent 3px),
+    radial-gradient(circle at 70% 10%, #fff 2px, transparent 3px),
+    radial-gradient(circle at 40% 60%, #fff 2px, transparent 3px),
+    linear-gradient(180deg, #dcece4 0%, var(--snow-white) 40%);
+  background-size: 180px 180px, 220px 220px, 260px 260px, 100% 100%;
+}
+
+/* candy-cane stripe across the top of the page */
+body::before {
+  content: "";
+  display: block;
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--candy-red) 0 14px,
+    #fff 14px 28px
+  );
+}
+
+h1 {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: 2.6rem;
+  color: var(--candy-red);
+  margin: 1.5rem 0 0.75rem;
 }
 
 input {
   width: 300px;
-  border: 1px solid #00003c;
+  border: 2px solid var(--pine-green);
   border-radius: 30px;
-  padding: 0.75em;
+  padding: 0.75em 1em;
   margin-bottom: 1em;
+  font-family: inherit;
 }
 
-.button {
-  appearance: button;
-  background: #d00414;
-  color: #fef9e6;
-  border-radius: 30px;
-  border: 0;
-  padding: 1em 2em;
-  font-weight: 700;
-  font-size: 18px;
-  margin: 1em 0;
+input:focus {
+  outline: 3px solid var(--gold);
 }
 
 .header {
   display: flex;
-  padding: 2em;
+  padding: 1.5em 2em 0.5em;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -60,36 +81,41 @@ input {
 
 .logo {
   width: 200px;
-  margin-right: 1em;
   display: block;
+}
+
+.tagline {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: 1.6rem;
+  color: var(--pine-green);
+  margin: 0.25rem 0 0;
 }
 
 .enrollment {
   position: absolute;
-  top: 0;
+  top: 12px;
   right: 0;
-  padding: 2rem;
+  padding: 1.5rem 2rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--pine-green);
 }
 
-table:first-of-type {
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-}
-
-table:last-of-type {
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
+.enrollment .hours {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--cocoa);
 }
 
 table {
-  --border: 1px solid #00003c;
+  --border: 1px solid var(--pine-green);
   border-spacing: 0;
   border-collapse: separate;
-  border: var(--border);
+  border: 2px solid var(--pine-green);
+  border-radius: 10px;
   overflow: hidden;
-  background: #1ed2af;
+  background: var(--pine-green);
   width: 100%;
-  border: 1px solid black;
 }
 
 table th,
@@ -98,8 +124,18 @@ table td {
   text-align: center;
 }
 
+table th {
+  color: var(--snow-white);
+  cursor: pointer;
+  user-select: none;
+}
+
+table th:last-child {
+  cursor: default;
+}
+
 table tbody tr:nth-child(even) {
-  background-color: #e5e0cf;
+  background-color: var(--frost);
 }
 
 table tbody tr:nth-child(odd) {
@@ -107,28 +143,19 @@ table tbody tr:nth-child(odd) {
 }
 
 table th:not(:last-child),
-table td:not(:last-child),
-thead {
+table td:not(:last-child) {
   border-right: var(--border);
 }
 
-table > thead > tr:not(:last-child) > th,
-table > thead > tr:not(:last-child) > td,
-table > tbody > tr:not(:last-child) > th,
-table > tbody > tr:not(:last-child) > td,
-table > tfoot > tr:not(:last-child) > th,
-table > tfoot > tr:not(:last-child) > td,
-table > tr:not(:last-child) > td,
-table > tr:not(:last-child) > th,
-table > thead:not(:last-child),
-table > tbody:not(:last-child),
-table > tfoot:not(:last-child) {
+table > thead > tr > th,
+table > tbody > tr:not(:last-child) > td {
   border-bottom: var(--border);
 }
 
+/* the column currently being sorted */
 th.selected {
-  background: #00003c;
-  color: #fef9e6;
+  background: var(--candy-red);
+  color: var(--snow-white);
 }
 
 .pagination {
@@ -138,40 +165,75 @@ th.selected {
   padding: 1rem;
 }
 
-.pagination button {
-  padding: 1rem;
-  border: 1px solid #00003c;
-  background: #1ed2af;
-  color: #00003c;
-  font-weight: 700;
-  width: 100px;
-}
-
-.pagination button[disabled] {
-  background: gray;
-  width: 100px;
-}
-
 .pagination button:first-child {
-  border-top-left-radius: 30px;
-  border-bottom-left-radius: 30px;
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border-radius: 30px 0 0 30px;
 }
 
 .pagination button:last-child {
-  border-top-right-radius: 30px;
-  border-bottom-right-radius: 30px;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  border-radius: 0 30px 30px 0;
 }
 
 button {
-  padding: 1rem;
-  border: 1px solid #00003c;
-  background: #1ed2af;
-  color: #00003c;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cocoa);
+  background: var(--candy-red);
+  color: var(--snow-white);
   font-weight: 700;
+  font-family: inherit;
   width: 100px;
   border-radius: 30px;
+  cursor: pointer;
+}
+
+button:hover:not([disabled]) {
+  background: var(--pine-green);
+}
+
+button[disabled] {
+  background: var(--disabled-gray);
+  color: #f2f2f2;
+  cursor: not-allowed;
+}
+
+/*
+ * HOLIDAY EFFECTS — falling snow + a sleigh that flies by every 30 seconds
+ */
+
+.holiday-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* never blocks clicks */
+  overflow: hidden;
+  z-index: 10;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(31, 111, 67, 0.35); /* visible on the white table */
+  opacity: 0.9;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--drift), 50vh);
+  }
+  100% {
+    transform: translate(0, 105vh);
+  }
+}
+
+/* Respect people who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .holiday-effects {
+    display: none;
+  }
 }

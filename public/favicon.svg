@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- red present with a gold ribbon and bow -->
+  <rect x="8" y="24" width="48" height="34" rx="4" fill="#b3122e"/>
+  <rect x="4" y="18" width="56" height="10" rx="3" fill="#8e0d24"/>
+  <rect x="28" y="18" width="8" height="40" fill="#f4c542"/>
+  <path d="M32 18 C22 4 10 10 18 17 Z" fill="#f4c542"/>
+  <path d="M32 18 C42 4 54 10 46 17 Z" fill="#f4c542"/>
+  <circle cx="32" cy="18" r="4" fill="#1f6f43"/>
+</svg>
